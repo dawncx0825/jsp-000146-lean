@@ -1,0 +1,23 @@
+Erdős Problem 145 (JSP-000146) in Lean 4 — third-party code
+
+This repository redistributes, under the Apache License 2.0 (see LICENSE), code from:
+
+* OAI/ — openai/math (https://github.com/openai/math), commit
+  0a7d702ba75db81ba09de7600adeefcd637588c1, directory lean/OAI. Unmodified.
+* JSP737/Basic.lean, JSP777/Frame.lean, JSP777/Local.lean, JSP777/Bound.lean —
+  peilinliu66-dev/jsp-000737-lean (https://github.com/peilinliu66-dev/jsp-000737-lean),
+  Copyright 2026 Peilin Liu. Unmodified.
+* Erdos145/Defs.lean — the definitions of `s` and `A` from Formal Conjectures
+  (FormalConjectures/ErdosProblems/145.lean), Copyright 2025 The Formal Conjectures Authors,
+  via yooeonwoo/erdos-145-squarefree-gaps-lean. Unmodified apart from the copyright line
+  already present upstream.
+* Erdos145/Proof.lean — yooeonwoo/erdos-145-squarefree-gaps-lean
+  (https://github.com/yooeonwoo/erdos-145-squarefree-gaps-lean), commit 880fd5d,
+  Copyright 2026 Eonwoo Yoo. Modified: the `module` header, `public`/`private` visibility
+  markers and the import line were changed so that its lemmas can be used from other files.
+  No statement or proof was changed.
+
+New files: Erdos145/Comb.lean, Block.lean, MidCount.lean, CountDyadic.lean, Tail.lean,
+Main.lean and Verify145.lean. MidCount.lean and CountDyadic.lean contain copies of a few
+elementary lemmas of Erdos145/Proof.lean (prefixed `mc_`, and `sum_inv_sq_Ioc_le'`), and
+Main.lean adapts the Cauchy-criterion assembly of `erdos_145_le_two` from Proof.lean.
