@@ -30,6 +30,21 @@ sources:
   type: paper
   relationship: adapts
   note: Publ. Math. Debrecen (1951), 103–109. Fixed-gap densities and the Cauchy argument for exponents up to two.
+- title: Joint moments of squarefree gaps in short intervals
+  type: other
+  authors:
+  - Peilin Liu
+  id: https://github.com/peilinliu66-dev/number-theory-notes/blob/061b9de394ecaa1720b819c1e736705a63142a00/JSP-000146.md
+  relationship: background
+  note: >
+    Corollary 2 addresses the same single-gap moment. The present theorem only asserts
+    existence of the limit. It does not cover joint moments or give an explicit value.
+- title: ABC Allows Us to Count Squarefrees
+  type: paper
+  authors:
+  - Andrew Granville
+  relationship: background
+  note: International Mathematics Research Notices (1998). Background on squarefree gaps and ABC.
 - title: Erdős problem 145
   id: https://www.erdosproblems.com/145
   type: other
@@ -46,7 +61,13 @@ related_formalizations:
   note: Eonwoo Yoo formalized the low-moment result. We use the definitions, fixed-gap densities and Cauchy argument.
 - id: https://github.com/peilinliu66-dev/jsp-000737-lean/tree/b9d5d0840dff05ca21088735f99836291af8c8a6
   relationship: builds-on
-  note: Peilin Liu specialized the linear forms bound to radicals of products of consecutive integers.
+  note: >
+    Peilin Liu specialized the linear forms bound to radicals of products of consecutive
+    integers. The present proof uses his JSP737/Basic and JSP777/{Frame,Local,Bound}
+    modules. His separate JSP146 application also proves the full statement.
+- id: https://github.com/max-otc/crx-erdos-145/tree/061c3fd468071be6b72594bcc363e2224c1557b1
+  relationship: independent
+  note: Another proof of the full statement published before this project. No code was taken from it.
 - id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI
   relationship: builds-on
   note: OpenAI's formalization supplies the Vojta linear forms theorem used in the radical bound.
@@ -62,10 +83,15 @@ related_formalizations:
 automation:
   methods:
   - method: agent
+    framework: Anthropic Claude
+    tool_setup: >
+      Xiru An directed the original proof project. Claude assisted with the Lean development
+      of the block and counting lemmas, tail bound, moment theorem and statement check.
+  - method: agent
     framework: OpenAI Codex
     tool_setup: >
-      Xiru An directed the project. AI agents assisted with the Lean development,
-      toolchain migration, module interfaces and comparison files.
+      Codex performed the Lean 4.35 migration and prepared the module interfaces,
+      comparison files, metadata and preflight workflow under Xiru An's direction.
 review:
   status: No independent human review of this port is claimed.
 alignment:

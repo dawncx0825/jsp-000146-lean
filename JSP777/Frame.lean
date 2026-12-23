@@ -1,4 +1,5 @@
 -- Modified for Lean 4.35.0 and the module system. See NOTICE.
+-- The exposed definition frame uses shift and shift_comp, so both are public.
 module
 
 public import JSP737.Basic
@@ -28,9 +29,9 @@ def terms (k n : ℕ) : Option (Fin k) → ℚ
 
 def idx {k : ℕ} (i : Fin k) : Fin 2 → Option (Fin k) := ![none, some i]
 
-private def shift (i : ℤ) : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; i, 1]
+def shift (i : ℤ) : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; i, 1]
 
-private lemma shift_comp (i : ℤ) : shift i * shift (-i) = 1 := by
+lemma shift_comp (i : ℤ) : shift i * shift (-i) = 1 := by
   rw [shift, shift, Matrix.mul_fin_two]
   ext a b
   fin_cases a <;> fin_cases b <;> simp

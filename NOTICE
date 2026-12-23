@@ -2,7 +2,8 @@ Lean 4.35.0 port of Xiru An's JSP-000146 development (Apache-2.0)
 https://github.com/dawncx0825/jsp-000146-lean/tree/1d8dfeb93fc4b2135e1076cdbef748bf826623bb
 
 This port adds module headers and public interfaces to the application and
-the four Peilin Liu files, and adapts the comparison statement from Formal
+the four Peilin Liu files, exposes the shift and shift_comp helpers used by
+Consecutive.frame in JSP777/Frame.lean, and adapts the comparison statement from Formal
 Conjectures in Question.lean and Answer.lean. Source revisions include
 Peilin Liu (b9d5d0840dff05ca21088735f99836291af8c8a6) and Eonwoo Yoo
 (880fd5d0b540833814f8beff85ecc6356f06030a).
