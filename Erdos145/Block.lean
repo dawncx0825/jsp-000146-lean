@@ -2,7 +2,12 @@
 SPDX-License-Identifier: Apache-2.0
 See NOTICE for third-party code this file builds on.
 -/
-import JSP777.Bound
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import JSP777.Bound
+
+@[expose] public section
 
 /-!
 # Few large prime squares in a short block (consequence of abc via linear forms)

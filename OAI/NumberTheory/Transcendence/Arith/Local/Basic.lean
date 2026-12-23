@@ -1,3 +1,4 @@
+-- Modified for Lean 4.35.0. Apply the valuation embedding identity directly.
 module
 
 public import Mathlib.NumberTheory.Padics.Complex
@@ -412,8 +413,8 @@ end Padic
 
 /-- For comparison with Mathlib's valuation normalization. -/
 theorem cp_norm_eq_valuation (x : ℂ_[p]) : ‖x‖ = ((Valued.v x : NNReal) : ℝ) := by
-  rw [PadicComplex.norm_eq_norm, Valuation.norm_def, PadicComplex.RankOne.hom_eq_embedding,
-    Valuation.embedding_restrict]
+  rw [PadicComplex.norm_eq_norm, Valuation.norm_def]
+  exact congrArg (fun z : NNReal => (z : ℝ)) (Valuation.embedding_restrict (PadicComplex.valued p).v x)
 
 /-- Comparison with Mathlib's ring of integers (`𝓞_ℂ_[p]`). -/
 theorem integers_cp : integers ℂ_[p] = 𝓞_ℂ_[p] := by

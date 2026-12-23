@@ -1,3 +1,20 @@
+Lean 4.35.0 port of Xiru An's JSP-000146 development (Apache-2.0)
+https://github.com/dawncx0825/jsp-000146-lean/tree/1d8dfeb93fc4b2135e1076cdbef748bf826623bb
+
+This port adds module headers and public interfaces to the application and
+the four Peilin Liu files, and adapts the comparison statement from Formal
+Conjectures in Question.lean and Answer.lean. Source revisions include
+Peilin Liu (b9d5d0840dff05ca21088735f99836291af8c8a6) and Eonwoo Yoo
+(880fd5d0b540833814f8beff85ecc6356f06030a).
+
+The OpenAI OAI modules incorporate the eight Lean 4.35 compatibility changes
+by Evan Sinclair Smith, Copyright 2026 Evan Sinclair Smith, Apache-2.0, from
+https://github.com/evnsnclr/buchi-palomar/tree/5f6213112b622792737e36867e7dee6a5a464d6f/OAI
+See licenses/OAI-Port-NOTICE.txt. No application proof from that project is used.
+
+The following notice records the historical versions and modifications at
+1d8dfeb93fc4b2135e1076cdbef748bf826623bb, before the Lean 4.35 port.
+
 Erdős Problem 145 (JSP-000146) in Lean 4 — third-party code
 
 This repository redistributes, under the Apache License 2.0 (see LICENSE), code from:

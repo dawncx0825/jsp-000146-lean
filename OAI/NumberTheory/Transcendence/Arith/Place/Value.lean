@@ -1,3 +1,4 @@
+-- Modified for Lean 4.35.0. Rewrite the valuation exponent with WithZero.log_exp.
 module
 
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
@@ -58,8 +59,7 @@ lemma valToReal_strictMono : StrictMono v.valToReal :=
 
 private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
-  rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
-  simp [WithZero.exp]
+  rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), WithZero.log_exp, NNReal.coe_zpow]
 
 @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
 

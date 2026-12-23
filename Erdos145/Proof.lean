@@ -17,9 +17,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import Erdos145.Defs
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.NumberTheory.Chebyshev
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import Erdos145.Defs
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.NumberTheory.Chebyshev
 
 /-!
 # Moments of Gaps Between Squarefree Numbers for $0 \le \alpha \le 2$ (Erdős 1951)
@@ -46,6 +49,8 @@ Our proof follows Erdős (1951):
 4. Since $(s_{n+1} - s_n)^\alpha \le (s_{n+1} - s_n)^2$ for $\alpha \in [0, 2]$, splitting at
    height $D$ shows the full average is Cauchy as $x \to \infty$, hence converges in $\mathbb{R}$.
 -/
+
+@[expose] public section
 
 namespace Erdos145Proof
 

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Question",
+  "solution_module": "Answer",
+  "theorem_names": [
+    "StatementReview.solve145"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,8 +1,10 @@
+-- Modified for Lean 4.35.0. Import Finset.exists_max_image directly.
 module
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
 public import Mathlib.Data.Prod.Lex
+import Mathlib.Data.Finset.Max
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 
 /-!

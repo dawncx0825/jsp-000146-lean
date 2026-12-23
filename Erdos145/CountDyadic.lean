@@ -2,8 +2,13 @@
 SPDX-License-Identifier: Apache-2.0
 See NOTICE for third-party code this file builds on.
 -/
-import Erdos145.Proof
-import Erdos145.Comb
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import Erdos145.Proof
+public import Erdos145.Comb
+
+@[expose] public section
 
 /-!
 # Counting long gaps in one dyadic range

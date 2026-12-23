@@ -1,8 +1,13 @@
-import OAI.NumberTheory.Vojta.Unbounded.LinearForms.JointRadical
-import OAI.NumberTheory.Transcendence.Arith.Gauge.NFLaws
-import OAI.NumberTheory.Transcendence.Arith.Place.Value
-import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Basic
-import Mathlib.NumberTheory.Height.NumberField
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.JointRadical
+public import OAI.NumberTheory.Transcendence.Arith.Gauge.NFLaws
+public import OAI.NumberTheory.Transcendence.Arith.Place.Value
+public import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Basic
+public import Mathlib.NumberTheory.Height.NumberField
+
+@[expose] public section
 
 noncomputable section
 

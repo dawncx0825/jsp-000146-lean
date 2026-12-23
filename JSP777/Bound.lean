@@ -1,4 +1,9 @@
-import JSP777.Local
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import JSP777.Local
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,9 @@
-import JSP777.Frame
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import JSP777.Frame
+
+@[expose] public section
 
 noncomputable section
 

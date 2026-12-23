@@ -1,14 +1,23 @@
-# Erdős Problem 145 (JSP-000146) in Lean 4
+# Moments of gaps between squarefree numbers (Erdős 145)
 
-A complete Lean 4 proof of the Formal Conjectures statement `Erdos145.erdos_145`: for every real
-α ≥ 0, the limit of (1/x) Σ_{s_n ≤ x} (s_{n+1} − s_n)^α exists, where s_0 < s_1 < … are the
-squarefree numbers. No hypotheses. The only axioms used are `propext`, `Classical.choice` and
-`Quot.sound`.
+This is a Lean 4.35.0 port of the [JSP-000146 proof](https://github.com/dawncx0825/jsp-000146-lean/tree/1d8dfeb93fc4b2135e1076cdbef748bf826623bb).
+For every real α ≥ 0 it proves that the sum of the α-powers of the gaps between
+consecutive squarefree integers with left endpoint at most x, divided by x,
+has a finite limit as the real number x tends to positive infinity. In
+particular a gap crossing x is counted. No ABC hypothesis is assumed.
 
-* Target theorem: `Erdos145.erdos_145` in `Erdos145/Main.lean`.
-* Statement check: `Verify145.lean` repeats the Formal Conjectures definitions and statement
-  verbatim in a fresh namespace and proves it from `Erdos145.erdos_145`.
-* Mathematical write-up matching the Lean proof: [`PROOF.md`](PROOF.md).
+- [Question.lean](Question.lean) gives the comparison target using Mathlib alone.
+  Its single placeholder is intentional.
+- [Answer.lean](Answer.lean) proves the target `StatementReview.solve145` by
+  applying `Erdos145.erdos_145` from [Main.lean](Erdos145/Main.lean).
+- [PROOF.md](PROOF.md) is the original mathematical account. Its build references
+  apply to the earlier version. The current build is described below.
+- [NOTICE](NOTICE) and [formalization.yaml](formalization.yaml) give source credits.
+  Eonwoo Yoo supplied the low-moment proof and fixed-gap machinery.
+  The present proof for arbitrary exponents uses a radical estimate for blocks
+  of consecutive integers and a counting argument for medium prime squares.
+  An [earlier registry entry by dumbjack](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000067)
+  treats the full range via classical ABC. We make no priority claim.
 
 ## How the proof goes
 
@@ -27,24 +36,23 @@ The radical bound is proved in Lean in openai/math (Vojta's linear-forms result)
 to consecutive integers in `JSP777/Bound.lean` by Peilin Liu. See `NOTICE` for all third-party
 code and credits.
 
-## Build
+## Reproduce the build and check the statement
 
-Lean `v4.34.1` (`lean-toolchain`), Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`
-(`lake-manifest.json`).
+Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`
+are pinned in the project. The first build compiles the vendored proof dependencies.
 
 ```bash
 lake exe cache get
-lake build Erdos145
+lake build Question Answer
 lake env lean Verify145.lean
 ```
 
-Expected output of the last command:
-
-```
-'Erdos145.erdos_145' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Erdos145Check.erdos_145' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
+The statement check also restates the original Formal Conjectures definition
+using `Nat.squarefree_infinite`. The allowed axioms are `propext`,
+`Classical.choice` and `Quot.sound`. See [comparator.json](comparator.json)
+for the exact target. The Actions workflow calls the public Palomar verifier
+for mechanical preflight only. Preflight does not register a submission.
 
 ## License
 
-Apache-2.0 (see `LICENSE` and `NOTICE`).
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

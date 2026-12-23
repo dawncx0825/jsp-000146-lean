@@ -2,7 +2,12 @@
 SPDX-License-Identifier: Apache-2.0
 See NOTICE for third-party code this file builds on.
 -/
-import Mathlib
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Combinatorial helpers for the higher-moment tail (Erdős 145)

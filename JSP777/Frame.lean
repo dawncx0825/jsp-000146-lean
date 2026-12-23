@@ -1,9 +1,15 @@
-import JSP737.Basic
-import OAI.NumberTheory.Vojta.Unbounded.LinearForms.Bounds
-import OAI.NumberTheory.Vojta.Unbounded.RadicalProperties
-import OAI.NumberTheory.ABC.Curve.HomogeneousEvaluation
-import OAI.NumberTheory.Transcendence.Arith.Place.Budget
-import OAI.NumberTheory.ABC.HeightBounds
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import JSP737.Basic
+public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.Bounds
+public import OAI.NumberTheory.Vojta.Unbounded.RadicalProperties
+public import OAI.NumberTheory.ABC.Curve.HomogeneousEvaluation
+public import OAI.NumberTheory.Transcendence.Arith.Place.Budget
+public import OAI.NumberTheory.ABC.HeightBounds
+
+@[expose] public section
+
 noncomputable section
 
 open Filter Finset Real NumberField

@@ -2,7 +2,12 @@
 SPDX-License-Identifier: Apache-2.0
 See NOTICE for third-party code this file builds on.
 -/
-import Erdos145.Tail
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import Erdos145.Tail
+
+@[expose] public section
 
 /-!
 # Erdős Problem 145

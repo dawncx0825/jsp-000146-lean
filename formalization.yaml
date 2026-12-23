@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Moments of gaps between squarefree integers for all nonnegative real exponents
+  description: >
+    For every nonnegative real exponent, the sum of the powers of the successive
+    squarefree gaps with left endpoint at most x, divided by x, has a finite limit
+    as x tends to infinity. The proof combines fixed-gap densities with a uniform
+    bound for each integer moment of the tail. A radical bound for consecutive
+    integers limits the number of large prime squares in a block. A count of
+    medium prime squares and the Chinese remainder theorem then control long gaps.
+  authors:
+  - Xiru An
+  responsible_maintainers:
+  - Xiru An
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+sources:
+- title: "Erdős Problem 145 (JSP-000146): moments of gaps between squarefree numbers"
+  type: other
+  id: https://github.com/dawncx0825/jsp-000146-lean/blob/1d8dfeb93fc4b2135e1076cdbef748bf826623bb/PROOF.md
+  authors:
+  - Xiru An
+  relationship: formalizes
+  note: The mathematical account accompanying the earlier version of this Lean development.
+- title: Some problems and results in elementary number theory
+  authors:
+  - Paul Erdős
+  type: paper
+  relationship: adapts
+  note: Publ. Math. Debrecen (1951), 103–109. Fixed-gap densities and the Cauchy argument for exponents up to two.
+- title: Erdős problem 145
+  id: https://www.erdosproblems.com/145
+  type: other
+  relationship: background
+related_formalizations:
+- id: https://github.com/dawncx0825/jsp-000146-lean/tree/1d8dfeb93fc4b2135e1076cdbef748bf826623bb
+  relationship: adapts
+  note: This version ports the same proof to Lean 4.35 and provides separate comparison modules.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88/FormalConjectures/ErdosProblems/145.lean
+  relationship: adapts
+  note: Source of the definitions and target. The proof of infinitude of squarefree numbers is inlined.
+- id: https://github.com/yooeonwoo/erdos-145-squarefree-gaps-lean/tree/880fd5d0b540833814f8beff85ecc6356f06030a
+  relationship: adapts
+  note: Eonwoo Yoo formalized the low-moment result. We use the definitions, fixed-gap densities and Cauchy argument.
+- id: https://github.com/peilinliu66-dev/jsp-000737-lean/tree/b9d5d0840dff05ca21088735f99836291af8c8a6
+  relationship: builds-on
+  note: Peilin Liu specialized the linear forms bound to radicals of products of consecutive integers.
+- id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI
+  relationship: builds-on
+  note: OpenAI's formalization supplies the Vojta linear forms theorem used in the radical bound.
+- id: https://github.com/evnsnclr/buchi-palomar/tree/5f6213112b622792737e36867e7dee6a5a464d6f/OAI
+  relationship: builds-on
+  note: Evan Sinclair Smith's compatibility adjustments for Lean 4.35 in eight OpenAI modules.
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000067
+  relationship: other
+  note: >
+    A prior formalization by dumbjack addresses the same full range via classical ABC.
+    The present implementation uses a radical bound for blocks of consecutive integers.
+    No priority claim is made.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: >
+      Xiru An directed the project. AI agents assisted with the Lean development,
+      toolchain migration, module interfaces and comparison files.
+review:
+  status: No independent human review of this port is claimed.
+alignment:
+  namespace: StatementReview
+  statements:
+  - source: Erdős 145
+    lean: StatementReview.solve145
+    module: Answer
+    status: proved
+    note: >
+      The limit is along real cutoffs at positive infinity. The sum starts
+      with the first positive squarefree integer and includes the gap whose
+      right endpoint may exceed the cutoff. The exponent zero is included.

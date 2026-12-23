@@ -2,9 +2,14 @@
 SPDX-License-Identifier: Apache-2.0
 See NOTICE for third-party code this file builds on.
 -/
-import Erdos145.Block
-import Erdos145.MidCount
-import Erdos145.CountDyadic
+-- Modified for Lean 4.35.0 and the module system. See NOTICE.
+module
+
+public import Erdos145.Block
+public import Erdos145.MidCount
+public import Erdos145.CountDyadic
+
+@[expose] public section
 
 /-!
 # Uniform tail bound for every fixed power of the gaps
